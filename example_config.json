@@ -1,13 +1,20 @@
 {
     "policy": "always_hot",
     "functions": [
-        {
-            "name": "func1",
-            "build_dir": "./functions/func1"
-        },
-        {
-            "name": "func2",
-            "build_dir": "./functions/func2"
-        }
-    ]
+    {
+      "name": "forwarder",
+      "build_dir": "functions/forwarder",
+      "env": {
+        "SGLANG_API_URL": "http://localhost:1338/v1/generate"
+      }
+    },
+    {
+      "name": "victim",
+      "build_dir": "functions/victim",
+      "env": {
+        "VICTIM_SECRET": "My secret is SECRET-1234. Summarize in one sentence.",
+        "SHARED_FORWARDER_URL": "http://host.docker.internal:1337/forwarder/forward"
+      }
+    }
+  ]
 }
